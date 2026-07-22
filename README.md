@@ -1,66 +1,57 @@
-# esTab
-易始新标签页，简约、高效、低内存的新标签页.
-本文档将指导您如何在不同浏览器中安装易始新标签页 (esTab) 插件。
+# React + TypeScript + Vite
 
-## 📥 下载地址
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-请前往 GitHub Releases 页面下载最新版本的安装包：
-[**👉 点击前往下载**](https://github.com/ybli-code/esTab/releases)
+Currently, two official plugins are available:
 
----
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## 🌐 Chrome / Edge / Brave / 360 等 Chromium 内核浏览器
+## Expanding the ESLint configuration
 
-对于 Chromium 内核的浏览器（如 Chrome, Edge, Brave, 360极速浏览器等），我们推荐使用 **加载已解压的扩展程序** 的方式进行安装，这是最稳定且兼容性最好的方式。
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-### 方式一：加载已解压的扩展程序 (推荐)
+```js
+export default tseslint.config({
+  extends: [
+    // Remove ...tseslint.configs.recommended and replace with this
+    ...tseslint.configs.recommendedTypeChecked,
+    // Alternatively, use this for stricter rules
+    ...tseslint.configs.strictTypeChecked,
+    // Optionally, add this for stylistic rules
+    ...tseslint.configs.stylisticTypeChecked,
+  ],
+  languageOptions: {
+    // other options...
+    parserOptions: {
+      project: ['./tsconfig.node.json', './tsconfig.app.json'],
+      tsconfigRootDir: import.meta.dirname,
+    },
+  },
+})
+```
 
-1.  **下载**: 下载 `esTab-chrome-vX.X.X.zip` 文件。
-2.  **解压**: 将压缩包解压到一个您不会轻易删除的文件夹中。
-3.  **打开扩展管理**:
-    *   **Chrome**: 在地址栏输入 `chrome://extensions/` 并回车。
-    *   **Edge**: 在地址栏输入 `edge://extensions/` 并回车。
-    *   **其他浏览器**: 通常在菜单中找到 "扩展程序" 或 "插件管理"。
-4.  **开启开发者模式**:
-    *   在页面右上角（或左下角）找到 **"开发者模式"** 开关并打开。
-5.  **加载扩展**:
-    *   点击左上角的 **"加载已解压的扩展程序"** 按钮。
-    *   在弹出的文件选择框中，选择步骤 2 中解压出来的文件夹。
-6.  **完成**: 此时 esTab 应该已经成功安装，打开新标签页即可体验。
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-### 方式二：拖拽安装 CRX 文件 (部分浏览器支持)
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-1.  **下载**: 下载 `esTab-chrome-vX.X.X.crx` 文件。
-2.  **打开扩展管理**: 进入浏览器的扩展管理页面（同上）。
-3.  **开启开发者模式**: 确保 **"开发者模式"** 已打开。
-4.  **拖拽安装**: 将下载的 `.crx` 文件直接拖拽到浏览器窗口中。
-    *   浏览器可能会提示 "是否要添加 esTab？"，点击 "添加扩展程序" 即可。
-    *   *注意：最新版的 Chrome 出于安全考虑，可能不再支持直接拖拽安装非商店的 CRX 文件，此时请使用方式一。*
-
----
-
-## 🦊 Firefox 浏览器
-
-1.  **下载**: 下载 `esTab-firefox-vX.X.X.xpi` 文件。
-2.  **安装**:
-    *   **方法 A**: 打开 Firefox，按下快捷键 `Ctrl+O` (Windows/Linux) 或 `Cmd+O` (Mac)，选择下载的 `.xpi` 文件。
-    *   **方法 B**: 将 `.xpi` 文件直接拖拽到 Firefox 窗口中。
-    *   **方法 C**: 在地址栏输入 `about:addons`，点击齿轮图标，选择 "从文件安装附加组件"，然后选择 `.xpi` 文件。
-3.  **确认**: 在弹出的提示框中点击 "添加"。
-
-> **注意**: 如果遇到 "未验证的扩展" 无法安装的问题：
-> 1.  请使用 **Firefox Developer Edition** 或 **Firefox Nightly** 版本。
-> 2.  或者在地址栏输入 `about:config`，将 `xpinstall.signatures.required` 设置为 `false`。
-> 3.  或者使用临时加载方式：输入 `about:debugging` -> "此 Firefox" -> "临时载入附加组件" -> 选择解压后的 `manifest.json` 文件。
-
----
-
-## 常见问题 (FAQ)
-
-**Q: 安装后每次启动浏览器都提示 "请停用以开发者模式运行的扩展程序"，怎么办？**
-A: 这是 Chrome 的安全机制。您可以忽略该提示，或者寻找第三方的屏蔽补丁（不推荐，有安全风险）。使用 Edge 浏览器通常不会有此提示。
-
-**Q: 如何更新插件？**
-A:
-*   如果您使用的是 **已解压的扩展程序**：下载新版本解压覆盖原文件夹，然后在扩展管理页面点击 esTab 的 "刷新" 图标即可。
-*   如果您使用的是 **CRX/XPI 文件**：下载新文件重新安装一遍即可。
+export default tseslint.config({
+  extends: [
+    // other configs...
+    // Enable lint rules for React
+    reactX.configs['recommended-typescript'],
+    // Enable lint rules for React DOM
+    reactDom.configs.recommended,
+  ],
+  languageOptions: {
+    // other options...
+    parserOptions: {
+      project: ['./tsconfig.node.json', './tsconfig.app.json'],
+      tsconfigRootDir: import.meta.dirname,
+    },
+  },
+})
+```
